@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: performiq
+    env: node
+    buildCommand: "./build.sh"
+    startCommand: "cd backened && npm start"
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        # This will be your Render URL, e.g. https://performiq.onrender.com
+        # You will set this in the Render dashboard after creation
+        sync: false
